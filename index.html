@@ -209,6 +209,20 @@ fieldset{border:0;margin:0;padding:0}
 </div></section>
 
 <style>
+.egg{position:fixed;inset:0;z-index:60;display:grid;place-items:center;padding:20px;background:rgba(0,0,0,.6)}
+.egg[hidden]{display:none}
+.egg div{background:#fff;border-radius:20px;padding:16px 16px 20px;max-width:340px;width:100%;text-align:center;animation:pop .35s ease-out}
+.egg img{width:100%;height:auto;border-radius:12px;display:block}
+.egg p{font:400 34px/1.1 "Pinyon Script",Georgia,serif;margin:12px 0 14px}
+@keyframes pop{from{transform:scale(.85);opacity:0}}
+</style>
+<div class="egg" id="egg" hidden role="dialog" aria-label="Sorpresa"><div>
+  <img src="img/nacho.jpg" alt="Nacho posando con gafas de sol y collares" width="450" height="600">
+  <p>¡Mirad quién viene!</p>
+  <button class="btn" type="button" id="eggclose">Cerrar</button>
+</div></div>
+
+<style>
 footer{text-align:center;padding:56px 18px 64px}
 footer h3{font-size:clamp(44px,8vw,64px);font-weight:400}
 footer p{color:var(--mute);margin:8px 0 0}
@@ -264,6 +278,15 @@ const sync=()=>{$('yes').hidden=f.go.value==='no'};
 sync();
 f.addEventListener('change',()=>{sync();save()});
 f.addEventListener('input',save);
+const norm=v=>v.normalize('NFD').replace(/[\u0300-\u036f]/g,'').toLowerCase().replace(/\s+/g,' ').trim();
+let eggShown=false;
+f.name.addEventListener('input',()=>{
+  if(norm(f.name.value)==='nacho castello garcia'){if(!eggShown){eggShown=true;$('egg').hidden=false;$('eggclose').focus()}}
+  else eggShown=false;
+});
+$('eggclose').addEventListener('click',()=>{$('egg').hidden=true;f.name.focus()});
+$('egg').addEventListener('click',e=>{if(e.target.id==='egg')$('egg').hidden=true});
+document.addEventListener('keydown',e=>{if(e.key==='Escape')$('egg').hidden=true});
 
 let text='';
 f.addEventListener('submit',async e=>{
