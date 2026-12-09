@@ -1,0 +1,167 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="robots" content="noindex,nofollow">
+<title>Respuestas · Boda</title>
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Pinyon+Script&family=Jost:wght@400;500&display=swap" rel="stylesheet">
+<style>
+/* Página privada de los novios: mismo papel blanco y letra inglesa que la invitación, con la lista de invitados. */
+:root{color-scheme:light;--ink:#111;--mute:#555;--line:#e4e4e4;--soft:#f6f6f6}
+*{box-sizing:border-box;min-width:0}
+body{margin:0;background:#fff;color:var(--ink);font:16px/1.55 Jost,system-ui,sans-serif;overflow-x:clip}
+h1,h2{font-family:"Pinyon Script",Georgia,serif;font-weight:400;line-height:1.1;margin:0;text-wrap:balance}
+.band{padding:clamp(28px,4vw,56px) max(5vw,16px)}
+.wrap{max-width:1100px;margin:0 auto}
+.btn{display:inline-flex;align-items:center;justify-content:center;min-height:44px;padding:0 20px;border-radius:999px;border:1px solid var(--ink);background:var(--ink);color:#fff;font:500 15px Jost,sans-serif;cursor:pointer;text-decoration:none}
+.btn.ghost{background:#fff;color:var(--ink)}
+input,select{font:16px Jost,sans-serif;color:var(--ink);background:#fff;border:1px solid var(--line);border-radius:12px;padding:10px 14px;min-height:44px}
+.btn:focus-visible,input:focus-visible,select:focus-visible{outline:2px solid #888;outline-offset:2px}
+.scroll{overflow-x:auto}
+@media (prefers-reduced-motion:reduce){*{transition:none!important}}
+
+header h1{font-size:clamp(48px,9vw,72px);text-align:center}
+header p{text-align:center;color:var(--mute);margin:4px 0 0}
+
+.login{max-width:380px;margin:28px auto 0;display:grid;gap:12px}
+.login label{font-weight:500}
+.err{color:#b00020;margin:0;font-size:14px}
+.err[hidden],.login[hidden],#panel[hidden]{display:none}
+
+.kpis{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,150px),1fr));gap:12px;margin:8px 0 24px}
+.kpi{border:1px solid var(--line);border-radius:16px;padding:16px 18px}
+.kpi b{display:block;font:500 clamp(30px,5vw,40px)/1 Jost,sans-serif;font-variant-numeric:tabular-nums}
+.kpi span{color:var(--mute);font-size:14px}
+.kpi.main{background:var(--ink);color:#fff;border-color:var(--ink)}
+.kpi.main span{color:#ddd}
+
+.tools{display:flex;flex-wrap:wrap;gap:10px;align-items:center;margin-bottom:14px}
+.tools input{flex:1 1 220px}
+.upd{color:var(--mute);font-size:13px;margin:0 0 10px}
+
+table{width:100%;border-collapse:collapse;font-size:15px}
+th,td{text-align:left;padding:10px 10px;border-bottom:1px solid var(--line);vertical-align:top}
+th{font-weight:500;background:var(--soft);white-space:nowrap}
+td.n{text-align:right;font-variant-numeric:tabular-nums}
+.tag{display:inline-block;padding:2px 10px;border-radius:999px;font-size:13px;border:1px solid var(--ink);white-space:nowrap}
+.tag.si{background:var(--ink);color:#fff}
+.empty{text-align:center;color:var(--mute);padding:40px 0}
+.lists{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,300px),1fr));gap:18px;margin-top:32px}
+.lists section{border:1px solid var(--line);border-radius:16px;padding:18px 20px}
+.lists h2{font-size:36px;margin-bottom:8px}
+.lists ul{margin:0;padding-left:18px}
+.lists li{margin:4px 0}
+.lists .none{color:var(--mute);margin:0}
+@media(max-width:600px){table{font-size:14px}.stack thead{display:none}.stack tr{display:grid;padding-block:10px;border-bottom:1px solid var(--line)}.stack td{display:flow-root;border:0;padding:3px 0;padding-inline-start:8.5em;text-align:start}.stack td.n{text-align:start}.stack td::before{content:attr(data-l);float:inline-start;width:8em;margin-inline-start:-8.5em;color:var(--mute)}.stack td:empty{display:none}}
+</style>
+</head>
+<body>
+<header class="band">
+  <div class="wrap">
+    <h1>Alejandra &amp; Bergen</h1>
+    <p>Respuestas de los invitados · solo para los novios</p>
+    <form class="login" id="login">
+      <label for="clave">Contraseña</label>
+      <input id="clave" type="password" autocomplete="current-password" required>
+      <p class="err" id="lerr" hidden></p>
+      <button class="btn" type="submit" id="enter">Ver respuestas</button>
+    </form>
+  </div>
+</header>
+
+<main class="band" id="panel" hidden style="padding-top:0">
+  <div class="wrap">
+    <div class="kpis" id="kpis"></div>
+    <div class="tools">
+      <input id="q" type="search" placeholder="Buscar por nombre, alergia, canción…" aria-label="Buscar">
+      <select id="f" aria-label="Filtrar">
+        <option value="todos">Todos</option><option value="si">Vienen</option><option value="no">No vienen</option><option value="bus">Usan autobús</option><option value="dieta">Con alergias o dieta</option>
+      </select>
+      <button class="btn ghost" type="button" id="reload">Actualizar</button>
+      <button class="btn" type="button" id="xls">Descargar Excel</button>
+    </div>
+    <p class="upd" id="upd"></p>
+    <div class="scroll">
+      <table class="stack">
+        <thead><tr><th>Nombre</th><th>¿Viene?</th><th>Acomp.</th><th>Autobús</th><th>Alergias / dieta</th><th>Canción</th><th>Mensaje</th><th>Fecha</th></tr></thead>
+        <tbody id="rows"></tbody>
+      </table>
+    </div>
+    <div class="lists">
+      <section><h2>Alergias y dietas</h2><div id="ldiet"></div></section>
+      <section><h2>Canciones pedidas</h2><div id="lsong"></div></section>
+      <section><h2>Mensajes</h2><div id="lmsg"></div></section>
+    </div>
+  </div>
+</main>
+
+<script src="config.js"></script>
+<script>
+{
+const $=id=>document.getElementById(id);
+const esc=v=>String(v??'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+const URL_=window.SCRIPT_URL||'';
+let rows=[],clave='';
+
+const fmt=iso=>{const d=new Date(iso);return isNaN(d)?'':d.toLocaleDateString('es-ES',{day:'numeric',month:'short'})+' '+d.toLocaleTimeString('es-ES',{hour:'2-digit',minute:'2-digit'})};
+const yes=r=>r.asiste==='Sí';
+const bus=r=>yes(r)&&r.autobus&&r.autobus!=='No lo necesito';
+
+async function load(){
+  if(!URL_){$('lerr').textContent='La web aún no está conectada a la hoja de Google (falta la URL en config.js).';$('lerr').hidden=false;return false}
+  $('enter').disabled=true;$('enter').textContent='Cargando…';
+  try{
+    const r=await fetch(URL_+'?clave='+encodeURIComponent(clave));
+    const d=await r.json();
+    if(!d.ok){$('lerr').textContent='Contraseña incorrecta.';$('lerr').hidden=false;return false}
+    rows=d.filas.slice().sort((a,b)=>b.fecha.localeCompare(a.fecha));
+    $('upd').textContent='Actualizado a las '+new Date().toLocaleTimeString('es-ES',{hour:'2-digit',minute:'2-digit'})+' · '+rows.length+' respuestas';
+    render();return true;
+  }catch(e){$('lerr').textContent='No se ha podido conectar. Inténtalo de nuevo.';$('lerr').hidden=false;return false}
+  finally{$('enter').disabled=false;$('enter').textContent='Ver respuestas'}
+}
+
+function render(){
+  const si=rows.filter(yes),no=rows.filter(r=>!yes(r));
+  const personas=si.reduce((t,r)=>t+1+(Number(r.acompanantes)||0),0);
+  const enBus=rows.filter(bus).reduce((t,r)=>t+1+(Number(r.acompanantes)||0),0);
+  const dietas=si.filter(r=>r.dieta).length;
+  const K=[['main',personas,'personas vienen'],['',si.length,'respuestas de sí'],['',no.length,'no pueden venir'],['',enBus,'personas en autobús'],['',dietas,'con alergias o dieta']];
+  $('kpis').innerHTML=K.map(([c,n,l])=>`<div class="kpi ${c}"><b>${n}</b><span>${l}</span></div>`).join('');
+
+  const q=$('q').value.trim().toLowerCase(),f=$('f').value;
+  const vis=rows.filter(r=>{
+    if(f==='si'&&!yes(r))return false;if(f==='no'&&yes(r))return false;
+    if(f==='bus'&&!bus(r))return false;if(f==='dieta'&&!(yes(r)&&r.dieta))return false;
+    return !q||[r.nombre,r.dieta,r.cancion,r.mensaje,r.autobus].join(' ').toLowerCase().includes(q);
+  });
+  $('rows').innerHTML=vis.length?vis.map(r=>`<tr><td><b>${esc(r.nombre)}</b></td><td><span class="tag ${yes(r)?'si':''}">${yes(r)?'Sí':'No'}</span></td><td class="n">${yes(r)?esc(r.acompanantes):''}</td><td>${yes(r)?esc(r.autobus):''}</td><td>${esc(r.dieta)}</td><td>${esc(r.cancion)}</td><td>${esc(r.mensaje)}</td><td>${esc(fmt(r.fecha))}</td></tr>`).join('')
+    :`<tr><td colspan="8" class="empty">${rows.length?'Nada coincide con la búsqueda.':'Todavía no ha contestado nadie.'}</td></tr>`;
+
+  const list=(arr,fn)=>arr.length?'<ul>'+arr.map(fn).join('')+'</ul>':'<p class="none">Nada todavía.</p>';
+  $('ldiet').innerHTML=list(si.filter(r=>r.dieta),r=>`<li><b>${esc(r.nombre)}</b>: ${esc(r.dieta)}</li>`);
+  $('lsong').innerHTML=list(rows.filter(r=>r.cancion),r=>`<li>${esc(r.cancion)} <span style="color:var(--mute)">· ${esc(r.nombre)}</span></li>`);
+  $('lmsg').innerHTML=list(rows.filter(r=>r.mensaje),r=>`<li><b>${esc(r.nombre)}</b>: ${esc(r.mensaje)}</li>`);
+}
+
+function excel(){
+  const H=['Fecha','Nombre','Asiste','Acompañantes','Autobús','Alergias/dieta','Canción','Mensaje'];
+  const cell=v=>'"'+String(v??'').replace(/"/g,'""')+'"';
+  const lines=[H.map(cell).join(';')].concat(rows.map(r=>[fmt(r.fecha),r.nombre,r.asiste,r.acompanantes,r.autobus,r.dieta,r.cancion,r.mensaje].map(cell).join(';')));
+  const blob=new Blob(['﻿'+lines.join('\r\n')],{type:'text/csv;charset=utf-8'});
+  const a=document.createElement('a');a.href=URL.createObjectURL(blob);a.download='respuestas-boda.csv';document.body.appendChild(a);a.click();a.remove();
+}
+
+$('login').addEventListener('submit',async e=>{
+  e.preventDefault();$('lerr').hidden=true;clave=$('clave').value;
+  if(await load()){$('login').hidden=true;$('panel').hidden=false;try{sessionStorage.setItem('boda-clave',clave)}catch(x){}}
+});
+$('q').addEventListener('input',render);$('f').addEventListener('change',render);
+$('reload').addEventListener('click',load);$('xls').addEventListener('click',excel);
+try{const c=sessionStorage.getItem('boda-clave');if(c){clave=c;$('clave').value=c;load().then(ok=>{if(ok){$('login').hidden=true;$('panel').hidden=false}})}}catch(x){}
+}
+</script>
+</body>
+</html>
