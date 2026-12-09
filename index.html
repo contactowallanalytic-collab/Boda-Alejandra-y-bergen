@@ -5,13 +5,13 @@
 <meta name="viewport" content="width=device-width,initial-scale=1">
 <title>Alejandra y Bergen</title>
 <meta name="description" content="Boda de Alejandra y Bergen · 12 de marzo de 2027 · Real Monasterio de El Puig y Cartuja de Ara Christi">
-<meta name="claude:search" content="Web de boda de una sola página con la fecha, cuenta atrás, los dos lugares de ceremonia y celebración, horario del día, un consejo, contacto para dudas, formulario para confirmar asistencia por WhatsApp y sección de regalo. Fondo blanco, letras negras con títulos en letra inglesa caligráfica y ramas de azahar y naranjas ilustradas. Invitación digital, wedding website, save the date.">
+<meta name="claude:search" content="Web de boda de una sola página con la fecha, cuenta atrás, los dos lugares de ceremonia y celebración, horario del día, un consejo, contacto para dudas, formulario para confirmar asistencia por WhatsApp y sección de regalo. Fondo blanco, letras negras con títulos en letra inglesa caligráfica y naranjas ilustradas. Invitación digital, wedding website, save the date.">
 <link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Pinyon+Script&family=Cormorant+Garamond:ital,wght@0,400;0,500;0,600;1,400&family=Jost:wght@300;400;500&display=swap" rel="stylesheet">
 <style>
 /* VOICE: tierna, formal, mucha calma y aire.
    IDEA: una invitación impresa en papel blanco con una rama de azahar valenciano.
-   PICTURE: rama de naranjo con flores y frutos enmarcando los nombres; fotos reales de los dos lugares.
+   PICTURE: los nombres en letra inglesa como protagonistas; fotos reales de los dos lugares.
    COLOUR and TYPE: fondo blanco y letras en negro; títulos en letra inglesa (Pinyon Script), texto en Jost.
    LAYOUT: una columna centrada, bandas a lo ancho, todo cabe en un móvil. */
 :root,:root[data-theme]{color-scheme:light;--bg:#fff;--soft:#fff;--ink:#111;--mute:#333;--leaf:#3d5a3c;--orange:#111;--line:#e4e4e4}
@@ -40,7 +40,7 @@ nav a:hover{color:var(--ink)}
 <nav><div class="scroll"><a href="#inicio">Inicio</a><a href="#lugares">Lugares</a><a href="#horario">Horario</a><a href="#confirmar">Confirmar</a><a href="#regalo">Regalo</a><a href="#dudas">Dudas</a></div></nav>
 
 <style>
-.hero{text-align:center;padding-top:clamp(28px,5vw,56px);position:relative}
+.hero{text-align:center;padding-top:clamp(56px,9vw,110px);padding-bottom:clamp(56px,9vw,110px);position:relative}
 .branch{display:block;width:min(560px,100%);height:auto;margin:0 auto}
 .branch.flip{transform:scaleY(-1) scaleX(-1);margin-top:8px}
 .hero .pre{letter-spacing:.02em;color:var(--mute);margin:6px 0 10px}
@@ -57,24 +57,6 @@ nav a:hover{color:var(--ink)}
 .branch .sw{transform-origin:280px 60px;animation:sway 7s ease-in-out infinite}
 </style>
 <header class="band hero" id="inicio">
-  <svg class="branch" viewBox="0 0 560 120" aria-hidden="true">
-    <defs>
-      <g id="leaf"><path d="M0 0C10-12 30-14 44-4 30 6 10 8 0 0Z" fill="var(--leaf)"/><path d="M0 0L40-4" stroke="color-mix(in srgb,var(--bg) 40%,transparent)" stroke-width=".8"/></g>
-      <g id="bl"><g fill="#fff" stroke="color-mix(in srgb,var(--leaf) 35%,#ddd)" stroke-width=".6"><ellipse cx="0" cy="-6" rx="3.6" ry="6.5"/><ellipse cx="0" cy="-6" rx="3.6" ry="6.5" transform="rotate(72)"/><ellipse cx="0" cy="-6" rx="3.6" ry="6.5" transform="rotate(144)"/><ellipse cx="0" cy="-6" rx="3.6" ry="6.5" transform="rotate(216)"/><ellipse cx="0" cy="-6" rx="3.6" ry="6.5" transform="rotate(288)"/></g><circle r="2.4" fill="#f2c14e"/></g>
-      <radialGradient id="or" cx=".35" cy=".35" r=".7"><stop offset="0" stop-color="#ffb35c"/><stop offset=".7" stop-color="#e8741f"/><stop offset="1" stop-color="#b9521a"/></radialGradient>
-      <g id="fr"><circle r="15" fill="url(#or)"/><ellipse cx="-5" cy="-6" rx="4" ry="2.4" fill="#fff" opacity=".35"/><path d="M0-15l2-4" stroke="var(--leaf)" stroke-width="2"/></g>
-    </defs>
-    <g class="sw">
-      <path d="M20 70C120 40 220 36 280 52S440 80 540 50" fill="none" stroke="color-mix(in srgb,var(--leaf) 75%,#6b4a2a)" stroke-width="3" stroke-linecap="round"/>
-      <use href="#leaf" transform="translate(60 60) rotate(-30)"/><use href="#leaf" transform="translate(95 52) rotate(40) scale(.9)"/>
-      <use href="#leaf" transform="translate(150 44) rotate(-20)"/><use href="#leaf" transform="translate(200 40) rotate(30) scale(1.1)"/>
-      <use href="#leaf" transform="translate(330 58) rotate(-150) scale(1.1)"/><use href="#leaf" transform="translate(380 66) rotate(20)"/>
-      <use href="#leaf" transform="translate(430 70) rotate(-40) scale(.9)"/><use href="#leaf" transform="translate(480 62) rotate(25)"/>
-      <use href="#fr" transform="translate(130 78)"/><use href="#fr" transform="translate(410 92) scale(.85)"/>
-      <use href="#bl" transform="translate(80 44)"/><use href="#bl" transform="translate(175 30) scale(1.2)"/><use href="#bl" transform="translate(250 46)"/>
-      <use href="#bl" transform="translate(280 40) scale(1.4)"/><use href="#bl" transform="translate(305 56)"/><use href="#bl" transform="translate(360 50) scale(1.1)"/><use href="#bl" transform="translate(460 54)"/>
-    </g>
-  </svg>
   <p class="pre">¡Nos casamos!</p>
   <h1>Alejandra<i>&amp;</i>Bergen</h1>
   <p class="date">12 de marzo de 2027</p>
@@ -86,7 +68,6 @@ nav a:hover{color:var(--ink)}
     <a class="btn" href="#confirmar">Confirmar asistencia</a>
     <a class="btn ghost" id="gcal" href="https://calendar.google.com/calendar/render?action=TEMPLATE&amp;text=Boda%20de%20Alejandra%20y%20Bergen&amp;dates=20270312%2F20270313&amp;location=Real%20Monasterio%20de%20Santa%20Mar%C3%ADa%20de%20El%20Puig%2C%20Valencia&amp;details=Ceremonia%20en%20el%20Real%20Monasterio%20de%20El%20Puig%20y%20celebraci%C3%B3n%20en%20la%20Cartuja%20de%20Ara%20Christi." target="_blank" rel="noopener">Añadir al calendario</a>
   </div>
-  <svg class="branch flip" viewBox="0 0 560 120" aria-hidden="true"><g><path d="M20 70C120 40 220 36 280 52S440 80 540 50" fill="none" stroke="color-mix(in srgb,var(--leaf) 75%,#6b4a2a)" stroke-width="3" stroke-linecap="round"/><use href="#leaf" transform="translate(70 58) rotate(-30)"/><use href="#leaf" transform="translate(170 42) rotate(30)"/><use href="#leaf" transform="translate(360 62) rotate(-150)"/><use href="#leaf" transform="translate(470 62) rotate(25)"/><use href="#fr" transform="translate(240 70) scale(.8)"/><use href="#bl" transform="translate(120 46)"/><use href="#bl" transform="translate(300 46) scale(1.2)"/><use href="#bl" transform="translate(420 62)"/></g></svg>
 </header>
 
 <style>
