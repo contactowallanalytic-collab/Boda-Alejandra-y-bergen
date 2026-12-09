@@ -246,13 +246,14 @@ const tick=()=>{
   if(s===0){$('count').innerHTML='<div><b>¡Hoy es el día!</b></div>';clearInterval(timer);return}
   if(mode===1){$('count').innerHTML='<div class="alt"><b>'+Math.floor(s*72/60).toLocaleString('es-ES')+'</b><span>latidos que faltan</span></div>';return}
   if(mode===2){$('count').innerHTML='<div class="alt"><b>'+(Math.ceil(s/86400)*2).toLocaleString('es-ES')+'</b><span>cafés que faltan (a dos por día)</span></div>';return}
+  if(mode===3){const t=new Date();const d=Math.round((new Date(t.getFullYear(),t.getMonth(),t.getDate())-new Date(2026,10,29))/86400000);$('count').innerHTML='<div class="alt"><b>'+d.toLocaleString('es-ES')+'</b><span>días que llevamos sin Pedro Sánchez</span></div>';return}
   if(!$('cd'))$('count').innerHTML=NORMAL;
   $('cd').textContent=Math.floor(s/86400);s%=86400;
   $('ch').textContent=pad(Math.floor(s/3600));s%=3600;
   $('cm').textContent=pad(Math.floor(s/60));$('cs').textContent=pad(s%60);
 };
 const timer=setInterval(tick,1000);tick();
-$('count').addEventListener('click',()=>{mode=(mode+1)%3;tick()});
+$('count').addEventListener('click',()=>{mode=(mode+1)%4;tick()});
 
 let taps=0,tapT;
 $('amp').addEventListener('click',()=>{
