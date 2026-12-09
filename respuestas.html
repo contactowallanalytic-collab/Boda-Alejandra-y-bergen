@@ -116,7 +116,7 @@ async function load(){
     const r=await fetch(URL_+'?clave='+encodeURIComponent(clave));
     const d=await r.json();
     if(!d.ok){$('lerr').textContent='Contraseña incorrecta.';$('lerr').hidden=false;return false}
-    rows=d.filas.slice().sort((a,b)=>b.fecha.localeCompare(a.fecha));
+    rows=d.filas.filter(r=>r.nombre).sort((a,b)=>b.fecha.localeCompare(a.fecha));
     $('upd').textContent='Actualizado a las '+new Date().toLocaleTimeString('es-ES',{hour:'2-digit',minute:'2-digit'})+' · '+rows.length+' respuestas';
     render();return true;
   }catch(e){$('lerr').textContent='No se ha podido conectar. Inténtalo de nuevo.';$('lerr').hidden=false;return false}
