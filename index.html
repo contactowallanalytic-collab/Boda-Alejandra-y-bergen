@@ -5,27 +5,26 @@
 <meta name="viewport" content="width=device-width,initial-scale=1">
 <title>Alejandra y Bergen</title>
 <meta name="description" content="Boda de Alejandra y Bergen · 12 de marzo de 2027 · Real Monasterio de El Puig y Cartuja de Ara Christi">
-<meta name="claude:search" content="Web de boda de una sola página con la fecha, cuenta atrás, los dos lugares de ceremonia y celebración, horario del día, consejos, formulario para confirmar asistencia por WhatsApp y sección de regalo. Estilo blanco y elegante con ramas de azahar y naranjas ilustradas. Invitación digital, wedding website, save the date.">
+<meta name="claude:search" content="Web de boda de una sola página con la fecha, cuenta atrás, los dos lugares de ceremonia y celebración, horario del día, consejos, formulario para confirmar asistencia por WhatsApp y sección de regalo. Fondo blanco, letras negras con títulos en letra inglesa caligráfica y ramas de azahar y naranjas ilustradas. Invitación digital, wedding website, save the date.">
 <link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,400;0,500;0,600;1,400&family=Jost:wght@300;400;500&display=swap" rel="stylesheet">
+<link href="https://fonts.googleapis.com/css2?family=Pinyon+Script&family=Cormorant+Garamond:ital,wght@0,400;0,500;0,600;1,400&family=Jost:wght@300;400;500&display=swap" rel="stylesheet">
 <style>
 /* VOICE: tierna, formal, mucha calma y aire.
    IDEA: una invitación impresa en papel blanco con una rama de azahar valenciano.
    PICTURE: rama de naranjo con flores y frutos enmarcando los nombres; dibujos de los dos lugares.
-   COLOUR and TYPE: blanco, verde hoja profundo, naranja como acento. Cormorant Garamond + Jost.
+   COLOUR and TYPE: fondo blanco y letras en negro; títulos en letra inglesa (Pinyon Script), texto en Jost.
    LAYOUT: una columna centrada, bandas a lo ancho, todo cabe en un móvil. */
-:root{color-scheme:light dark;--bg:light-dark(#ffffff,#141a15);--soft:light-dark(#f3f6f1,#1b231c);--ink:light-dark(#1d2a1f,#ecefe8);--mute:light-dark(#5b6a5d,#a9b5aa);--leaf:light-dark(#3d5a3c,#8fb08a);--orange:light-dark(#d9691e,#f08a3c);--line:light-dark(#dfe6dc,#2c372d)}
-:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+:root,:root[data-theme]{color-scheme:light;--bg:#fff;--soft:#fff;--ink:#111;--mute:#333;--leaf:#3d5a3c;--orange:#111;--line:#e4e4e4}
 *{box-sizing:border-box;min-width:0}
 html{scroll-behavior:smooth;scroll-padding-top:64px}
-body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.6 Jost,system-ui,sans-serif;font-weight:300;overflow-x:clip}
-h1,h2,h3{font-family:"Cormorant Garamond",Georgia,serif;font-weight:500;line-height:1.05;text-wrap:balance;margin:0}
-h2{font-size:clamp(34px,6vw,48px);text-align:center;margin-bottom:28px}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.6 Jost,system-ui,sans-serif;font-weight:400;overflow-x:clip}
+h1,h2,h3{font-family:"Pinyon Script","Cormorant Garamond",Georgia,serif;font-weight:400;line-height:1.05;text-wrap:balance;margin:0}
+h2{font-size:clamp(44px,8vw,64px);text-align:center;margin-bottom:28px}
 .band{padding:clamp(48px,7vw,96px) max(5vw,18px)}
 .wrap{max-width:980px;margin:0 auto}
-a{color:var(--leaf)}
-.btn{display:inline-flex;align-items:center;justify-content:center;min-height:46px;padding:0 24px;border-radius:999px;border:1px solid var(--leaf);background:var(--leaf);color:var(--bg);font:500 15px Jost,sans-serif;text-decoration:none;cursor:pointer}
-.btn.ghost{background:transparent;color:var(--leaf)}
+a{color:var(--ink)}
+.btn{display:inline-flex;align-items:center;justify-content:center;min-height:46px;padding:0 24px;border-radius:999px;border:1px solid var(--ink);background:var(--ink);color:#fff;font:500 15px Jost,sans-serif;text-decoration:none;cursor:pointer}
+.btn.ghost{background:transparent;color:var(--ink)}
 .btn:focus-visible,input:focus-visible,select:focus-visible,textarea:focus-visible{outline:2px solid var(--orange);outline-offset:2px}
 @media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}html{scroll-behavior:auto}}
 </style>
@@ -36,7 +35,7 @@ a{color:var(--leaf)}
 nav{position:sticky;top:0;z-index:5;background:color-mix(in srgb,var(--bg) 92%,transparent);backdrop-filter:blur(6px);border-bottom:1px solid var(--line)}
 nav .scroll{display:flex;gap:4px;justify-content:center;overflow-x:auto;padding:6px 12px;scrollbar-width:none}
 nav a{flex:none;padding:10px 12px;font-size:14px;text-decoration:none;color:var(--mute)}
-nav a:hover{color:var(--leaf)}
+nav a:hover{color:var(--ink)}
 </style>
 <nav><div class="scroll"><a href="#inicio">Inicio</a><a href="#lugares">Lugares</a><a href="#horario">Horario</a><a href="#consejos">Consejos</a><a href="#confirmar">Confirmar</a><a href="#regalo">Regalo</a></div></nav>
 
@@ -45,13 +44,13 @@ nav a:hover{color:var(--leaf)}
 .branch{display:block;width:min(560px,100%);height:auto;margin:0 auto}
 .branch.flip{transform:scaleY(-1) scaleX(-1);margin-top:8px}
 .hero .pre{letter-spacing:.02em;color:var(--mute);margin:6px 0 10px}
-.hero h1{font-size:clamp(52px,11vw,96px);font-weight:400}
-.hero h1 i{display:block;font-size:.45em;color:var(--orange);margin:6px 0}
+.hero h1{font-size:clamp(64px,14vw,120px);font-weight:400;line-height:1.1}
+.hero h1 i{display:block;font-size:.5em;font-style:normal;color:var(--ink);margin:0}
 .date{font-family:"Cormorant Garamond",serif;font-size:clamp(22px,3.6vw,28px);margin:18px 0 4px}
 .place{color:var(--mute);margin:0}
 .count{display:flex;justify-content:center;gap:clamp(10px,3vw,28px);margin:30px 0 26px;flex-wrap:wrap}
 .count div{min-width:72px}
-.count b{display:block;font:500 clamp(34px,6vw,46px)/1 "Cormorant Garamond",serif;color:var(--leaf);font-variant-numeric:tabular-nums}
+.count b{display:block;font:500 clamp(34px,6vw,46px)/1 "Cormorant Garamond",serif;color:var(--ink);font-variant-numeric:tabular-nums}
 .count span{font-size:13px;color:var(--mute)}
 .hero .acts{display:flex;gap:10px;justify-content:center;flex-wrap:wrap}
 @keyframes sway{0%,100%{transform:rotate(0)}50%{transform:rotate(1.2deg)}}
@@ -96,8 +95,8 @@ nav a:hover{color:var(--leaf)}
 .venue{background:var(--bg);border:1px solid var(--line);border-radius:18px;overflow:hidden;display:flex;flex-direction:column}
 .venue svg{display:block;width:100%;height:auto;background:linear-gradient(light-dark(#dbe9f3,#1d2b36),light-dark(#fbefe2,#2a2620))}
 .venue .txt{padding:22px 22px 24px;display:flex;flex-direction:column;gap:6px;flex:1}
-.venue small{color:var(--orange);font-weight:500;font-size:14px}
-.venue h3{font-size:30px}
+.venue small{color:var(--ink);text-transform:none;font-weight:500;font-size:14px}
+.venue h3{font-size:40px;font-weight:400}
 .venue p{margin:0;color:var(--mute)}
 .venue .btn{margin-top:auto;align-self:flex-start}
 .venue .sp{flex:1;min-height:12px}
@@ -162,7 +161,7 @@ nav a:hover{color:var(--leaf)}
 .tgrid{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,240px),1fr));gap:18px}
 .tip{background:var(--bg);border:1px solid var(--line);border-radius:16px;padding:22px}
 .tip svg{width:40px;height:40px;margin-bottom:8px}
-.tip h3{font-size:24px;margin-bottom:6px}
+.tip h3{font-size:34px;margin-bottom:6px}
 .tip p{margin:0;color:var(--mute)}
 </style>
 <section class="band tips" id="consejos"><div class="wrap">
@@ -186,11 +185,11 @@ fieldset{border:0;margin:0;padding:0}
 .seg label{margin:0;display:flex;align-items:center;justify-content:center;min-height:48px;border:1px solid var(--line);border-radius:12px;cursor:pointer;font-weight:400}
 .seg input{position:absolute;opacity:0;width:1px;height:1px}
 .seg input:checked+span{color:var(--bg)}
-.seg label:has(input:checked){background:var(--leaf);border-color:var(--leaf);color:var(--bg)}
+.seg label:has(input:checked){background:var(--ink);border-color:var(--ink);color:#fff}
 .seg label:has(input:focus-visible){outline:2px solid var(--orange);outline-offset:2px}
 .row2{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,220px),1fr));gap:18px}
 .yes-only[hidden]{display:none}
-.done{border:1px solid var(--leaf);border-radius:16px;padding:20px;text-align:center}
+.done{border:1px solid var(--ink);border-radius:16px;padding:20px;text-align:center}
 .done[hidden]{display:none}
 .done p{margin:0 0 14px}
 .done .acts{display:flex;gap:10px;justify-content:center;flex-wrap:wrap}
@@ -223,10 +222,9 @@ fieldset{border:0;margin:0;padding:0}
 </div></section>
 
 <style>
-.gift{background:var(--leaf);color:#fff;text-align:center}
-.gift h2{color:#fff}
-.gift p{max-width:56ch;margin:0 auto 14px;color:rgba(255,255,255,.88)}
-.gift .iban{display:inline-block;margin-top:8px;padding:14px 22px;border:1px dashed rgba(255,255,255,.6);border-radius:12px;font-weight:400}
+.gift{text-align:center;border-top:1px solid var(--line)}
+.gift p{max-width:56ch;margin:0 auto 14px}
+.gift .iban{display:inline-block;margin-top:8px;padding:14px 22px;border:1px dashed #999;border-radius:12px}
 </style>
 <section class="band gift" id="regalo"><div class="wrap">
   <h2>Un detalle</h2>
@@ -236,7 +234,7 @@ fieldset{border:0;margin:0;padding:0}
 
 <style>
 footer{text-align:center;padding:56px 18px 64px}
-footer h3{font-size:clamp(30px,5vw,42px);font-weight:400}
+footer h3{font-size:clamp(44px,8vw,64px);font-weight:400}
 footer p{color:var(--mute);margin:8px 0 0}
 </style>
 <footer>
