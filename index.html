@@ -5,7 +5,7 @@
 <meta name="viewport" content="width=device-width,initial-scale=1">
 <title>Alejandra y Bergen</title>
 <meta name="description" content="Boda de Alejandra y Bergen · 12 de marzo de 2027 · Real Monasterio de El Puig y Cartuja de Ara Christi">
-<meta name="claude:search" content="Web de boda de una sola página con la fecha, cuenta atrás, los dos lugares de ceremonia y celebración, horario del día, consejos, formulario para confirmar asistencia por WhatsApp y sección de regalo. Fondo blanco, letras negras con títulos en letra inglesa caligráfica y ramas de azahar y naranjas ilustradas. Invitación digital, wedding website, save the date.">
+<meta name="claude:search" content="Web de boda de una sola página con la fecha, cuenta atrás, los dos lugares de ceremonia y celebración, horario del día, un consejo, contacto para dudas, formulario para confirmar asistencia por WhatsApp y sección de regalo. Fondo blanco, letras negras con títulos en letra inglesa caligráfica y ramas de azahar y naranjas ilustradas. Invitación digital, wedding website, save the date.">
 <link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Pinyon+Script&family=Cormorant+Garamond:ital,wght@0,400;0,500;0,600;1,400&family=Jost:wght@300;400;500&display=swap" rel="stylesheet">
 <style>
@@ -37,7 +37,7 @@ nav .scroll{display:flex;gap:4px;justify-content:center;overflow-x:auto;padding:
 nav a{flex:none;padding:10px 12px;font-size:14px;text-decoration:none;color:var(--mute)}
 nav a:hover{color:var(--ink)}
 </style>
-<nav><div class="scroll"><a href="#inicio">Inicio</a><a href="#lugares">Lugares</a><a href="#horario">Horario</a><a href="#consejos">Consejos</a><a href="#confirmar">Confirmar</a><a href="#regalo">Regalo</a></div></nav>
+<nav><div class="scroll"><a href="#inicio">Inicio</a><a href="#lugares">Lugares</a><a href="#horario">Horario</a><a href="#confirmar">Confirmar</a><a href="#regalo">Regalo</a><a href="#dudas">Dudas</a></div></nav>
 
 <style>
 .hero{text-align:center;padding-top:clamp(28px,5vw,56px);position:relative}
@@ -75,7 +75,7 @@ nav a:hover{color:var(--ink)}
       <use href="#bl" transform="translate(280 40) scale(1.4)"/><use href="#bl" transform="translate(305 56)"/><use href="#bl" transform="translate(360 50) scale(1.1)"/><use href="#bl" transform="translate(460 54)"/>
     </g>
   </svg>
-  <p class="pre">Nos casamos</p>
+  <p class="pre">¡Nos casamos!</p>
   <h1>Alejandra<i>&amp;</i>Bergen</h1>
   <p class="date">12 de marzo de 2027</p>
   <p class="place">El Puig de Santa Maria · Valencia</p>
@@ -127,19 +127,19 @@ nav a:hover{color:var(--ink)}
 @media(max-width:600px){.tl li{grid-template-columns:78px 1fr;gap:14px}.tl time{font-size:26px}}
 </style>
 <section class="band" id="horario"><div class="wrap">
-  <h2>El día</h2>
+  <h2>El día de la boda</h2>
   <ol class="tl">
-    <li><time>12:30</time><div><b>Ceremonia</b><span>Real Monasterio de El Puig</span></div></li>
-    <li><time>14:00</time><div><b>Cóctel</b><span>Jardines de la Cartuja de Ara Christi</span></div></li>
-    <li><time>16:00</time><div><b>Comida</b><span>Salones de la Cartuja</span></div></li>
-    <li><time>19:00</time><div><b>Fiesta</b><span>Música y baile hasta que el cuerpo aguante</span></div></li>
+    <li><time>12:30</time><div><b>Ceremonia</b><span>En el Real Monasterio de El Puig</span></div></li>
+    <li><time>14:00</time><div><b>Cóctel</b><span>Cartuja de Ara Christi</span></div></li>
+    <li><time>15:00</time><div><b>Comida</b><span>Cartuja de Ara Christi</span></div></li>
+    <li><time>18:30</time><div><b>Fiesta</b><span>Música y baile hasta que el cuerpo aguante</span></div></li>
   </ol>
-  <small class="sample">Horario orientativo: las horas exactas se confirmarán más adelante.</small>
 </div></section>
 
 <style>
 .tips{background:var(--soft)}
 .tgrid{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,240px),1fr));gap:18px}
+.tgrid.one{grid-template-columns:minmax(0,460px);justify-content:center;text-align:center}
 .tip{background:var(--bg);border:1px solid var(--line);border-radius:16px;padding:22px}
 .tip svg{width:40px;height:40px;margin-bottom:8px}
 .tip h3{font-size:34px;margin-bottom:6px}
@@ -147,11 +147,8 @@ nav a:hover{color:var(--ink)}
 </style>
 <section class="band tips" id="consejos"><div class="wrap">
   <h2>A tener en cuenta</h2>
-  <div class="tgrid">
-    <div class="tip"><svg viewBox="0 0 40 40" aria-hidden="true"><circle cx="20" cy="20" r="15" fill="none" stroke="var(--leaf)" stroke-width="2"/><path d="M20 11v10l6 4" fill="none" stroke="var(--orange)" stroke-width="2" stroke-linecap="round"/></svg><h3>Llega con tiempo</h3><p>Intenta estar en el monasterio 15–20 minutos antes de la ceremonia.</p></div>
+  <div class="tgrid one">
     <div class="tip"><svg viewBox="0 0 40 40" aria-hidden="true"><path d="M6 30h22l6-4v-3H18l-6-10H8z" fill="none" stroke="var(--leaf)" stroke-width="2" stroke-linejoin="round"/><path d="M28 30v5" stroke="var(--orange)" stroke-width="3" stroke-linecap="round"/></svg><h3>Ojo con los tacones</h3><p>Hay jardín, grava y piedra: mejor tacón ancho que de aguja.</p></div>
-    <div class="tip"><svg viewBox="0 0 40 40" aria-hidden="true"><rect x="5" y="12" width="30" height="16" rx="4" fill="none" stroke="var(--leaf)" stroke-width="2"/><circle cx="12" cy="30" r="3" fill="var(--orange)"/><circle cx="28" cy="30" r="3" fill="var(--orange)"/><path d="M5 19h30" stroke="var(--leaf)" stroke-width="2"/></svg><h3>Autobús</h3><p>Habrá autobús desde Valencia. Indícanos en el formulario si lo vas a usar.</p></div>
-    <div class="tip"><svg viewBox="0 0 40 40" aria-hidden="true"><path d="M20 6c6 5 9 10 9 16a9 9 0 0 1-18 0c0-6 3-11 9-16z" fill="none" stroke="var(--leaf)" stroke-width="2"/><path d="M15 26a5 5 0 0 0 5 4" stroke="var(--orange)" stroke-width="2" fill="none" stroke-linecap="round"/></svg><h3>Marzo en Valencia</h3><p>De día suele hacer bueno, pero al caer la tarde refresca: trae algo de abrigo.</p></div>
   </div>
 </div></section>
 
@@ -190,7 +187,6 @@ fieldset{border:0;margin:0;padding:0}
         <div><label for="f-bus">Autobús</label><select id="f-bus" name="bus"><option value="No lo necesito">No lo necesito</option><option value="Ida y vuelta">Ida y vuelta</option><option value="Solo ida">Solo ida</option><option value="Solo vuelta">Solo vuelta</option></select></div>
       </div>
       <div style="margin-top:18px"><label for="f-diet">Alergias o dieta especial</label><input id="f-diet" name="diet" placeholder="Vegetariano, celiaquía, ninguna…"></div>
-      <div style="margin-top:18px"><label for="f-song">Una canción que no puede faltar</label><input id="f-song" name="song"></div>
     </div>
     <div><label for="f-msg">Un mensaje para los novios</label><textarea id="f-msg" name="msg"></textarea></div>
     <p class="err" id="err" hidden>Pon tu nombre para poder enviarlo.</p>
@@ -205,12 +201,25 @@ fieldset{border:0;margin:0;padding:0}
 <style>
 .gift{text-align:center;border-top:1px solid var(--line)}
 .gift p{max-width:56ch;margin:0 auto 14px}
-.gift .iban{display:inline-block;margin-top:8px;padding:14px 22px;border:1px dashed #999;border-radius:12px}
+.gift .iban{display:inline-block;margin-top:8px;padding:14px 22px;border:1px dashed #999;border-radius:12px;font-size:clamp(16px,4.4vw,20px);letter-spacing:.03em;white-space:nowrap;font-variant-numeric:tabular-nums}
 </style>
 <section class="band gift" id="regalo"><div class="wrap">
   <h2>Un detalle</h2>
-  <p>Lo más importante para nosotros es que nos acompañéis ese día. Si además queréis ayudarnos con el viaje de novios, os dejamos nuestro número de cuenta.</p>
-  <span class="iban">Número de cuenta: próximamente</span>
+  <p>Lo más importante para nosotros es que nos acompañéis ese día. Si además queréis tener un detalle con nosotros para empezar este nuevo capítulo en nuestra vida, os dejamos nuestro número de cuenta.</p>
+  <span class="iban" id="iban">ES18 0128 0621 2101 0005 7571</span>
+  <div style="margin-top:14px"><button class="btn ghost" type="button" id="copyiban">Copiar número de cuenta</button></div>
+</div></section>
+
+<style>
+.faq{text-align:center;border-top:1px solid var(--line)}
+.faq p{max-width:52ch;margin:0 auto 18px}
+.faq small{display:block;color:var(--mute);margin-top:10px}
+</style>
+<section class="band faq" id="dudas"><div class="wrap">
+  <h2>¿Dudas?</h2>
+  <p>Si tienes cualquier pregunta sobre horarios, autobús, alergias o invitados, escríbenos por WhatsApp.</p>
+  <a class="btn" href="https://wa.me/14049068337" target="_blank" rel="noopener">Escribir por WhatsApp</a>
+  <small>+1 404 906 8337</small>
 </div></section>
 
 <style>
@@ -241,7 +250,7 @@ const timer=setInterval(tick,1000);tick();
 
 const f=$('rsvp');
 const KEY='boda-ab-rsvp';
-const fields=['name','plus','bus','diet','song','msg'];
+const fields=['name','plus','bus','diet','msg'];
 const save=()=>{try{const d={go:f.go.value};fields.forEach(k=>d[k]=f[k].value);localStorage.setItem(KEY,JSON.stringify(d))}catch(e){}};
 try{const d=JSON.parse(localStorage.getItem(KEY)||'null');if(d){fields.forEach(k=>{if(d[k]!=null)f[k].value=d[k]});if(d.go)f.querySelector(`input[name=go][value=${d.go==='no'?'no':'si'}]`).checked=true}}catch(e){}
 const sync=()=>{$('yes').hidden=f.go.value==='no'};
@@ -256,9 +265,9 @@ f.addEventListener('submit',async e=>{
   $('err').hidden=!!name;
   if(!name){f.name.focus();return}
   const yes=f.go.value!=='no';
-  const data={nombre:name,asiste:yes?'Sí':'No',acompanantes:yes?f.plus.value:'0',autobus:yes?f.bus.value:'',dieta:yes?f.diet.value.trim():'',cancion:yes?f.song.value.trim():'',mensaje:f.msg.value.trim()};
+  const data={nombre:name,asiste:yes?'Sí':'No',acompanantes:yes?f.plus.value:'0',autobus:yes?f.bus.value:'',dieta:yes?f.diet.value.trim():'',cancion:'',mensaje:f.msg.value.trim()};
   const L=['Boda Alejandra y Bergen · 12/03/2027','','Nombre: '+name,'Asistencia: '+data.asiste];
-  if(yes){L.push('Acompañantes: '+data.acompanantes,'Autobús: '+data.autobus);if(data.dieta)L.push('Alergias/dieta: '+data.dieta);if(data.cancion)L.push('Canción: '+data.cancion)}
+  if(yes){L.push('Acompañantes: '+data.acompanantes,'Autobús: '+data.autobus);if(data.dieta)L.push('Alergias/dieta: '+data.dieta);}
   if(data.mensaje)L.push('','Mensaje: '+data.mensaje);
   text=L.join('\n');
   $('wa').href='https://wa.me/14049068337?text='+encodeURIComponent(text);
@@ -271,6 +280,11 @@ f.addEventListener('submit',async e=>{
   $('done').hidden=false;
   save();
   $('done').scrollIntoView({block:'nearest'});
+});
+$('copyiban').addEventListener('click',async()=>{
+  const b=$('copyiban');
+  try{await navigator.clipboard.writeText('ES1801280621210100057571');b.textContent='¡Copiado!'}catch(e){b.textContent='Mantén pulsado el número para copiarlo'}
+  setTimeout(()=>b.textContent='Copiar número de cuenta',2500);
 });
 $('copy').addEventListener('click',async()=>{
   try{await navigator.clipboard.writeText(text);$('copy').textContent='¡Copiado!'}
