@@ -140,7 +140,7 @@ nav a:hover{color:var(--ink)}
   <h2>A tener en cuenta</h2>
   <div class="tgrid">
     <div class="tip"><svg viewBox="0 0 40 40" aria-hidden="true"><circle cx="20" cy="20" r="15" fill="none" stroke="var(--leaf)" stroke-width="2"/><path d="M20 11v10l6 4" fill="none" stroke="var(--orange)" stroke-width="2" stroke-linecap="round"/></svg><h3>Llega con tiempo</h3><p>Intenta estar en el monasterio 15–20 minutos antes de la ceremonia.</p></div>
-    <div class="tip"><svg viewBox="0 0 40 40" aria-hidden="true"><rect x="5" y="12" width="30" height="16" rx="4" fill="none" stroke="var(--leaf)" stroke-width="2"/><circle cx="12" cy="30" r="3" fill="var(--orange)"/><circle cx="28" cy="30" r="3" fill="var(--orange)"/><path d="M5 19h30" stroke="var(--leaf)" stroke-width="2"/></svg><h3>Autobús</h3><p>Habrá autobús desde Valencia. Indícanos en el formulario si lo vas a usar.</p></div>
+    <div class="tip"><svg viewBox="0 0 40 40" aria-hidden="true"><rect x="5" y="12" width="30" height="16" rx="4" fill="none" stroke="var(--leaf)" stroke-width="2"/><circle cx="12" cy="30" r="3" fill="var(--orange)"/><circle cx="28" cy="30" r="3" fill="var(--orange)"/><path d="M5 19h30" stroke="var(--leaf)" stroke-width="2"/></svg><h3>Autobús</h3><p>Habrá autobús desde Valencia y desde Tavernes de la Valldigna. Indícanos en el formulario si lo vas a usar y desde dónde.</p></div>
     <div class="tip"><svg viewBox="0 0 40 40" aria-hidden="true"><path d="M20 6c6 5 9 10 9 16a9 9 0 0 1-18 0c0-6 3-11 9-16z" fill="none" stroke="var(--leaf)" stroke-width="2"/><path d="M15 26a5 5 0 0 0 5 4" stroke="var(--orange)" stroke-width="2" fill="none" stroke-linecap="round"/></svg><h3>Marzo en Valencia</h3><p>De día suele hacer bueno, pero al caer la tarde refresca: trae algo de abrigo.</p></div>
   </div>
 </div></section>
@@ -179,6 +179,7 @@ fieldset{border:0;margin:0;padding:0}
         <div><label for="f-plus">Acompañantes</label><select id="f-plus" name="plus"><option>0</option><option>1</option><option>2</option><option>3</option><option>4</option></select></div>
         <div><label for="f-bus">Autobús</label><select id="f-bus" name="bus"><option value="No lo necesito">No lo necesito</option><option value="Ida y vuelta">Ida y vuelta</option><option value="Solo ida">Solo ida</option><option value="Solo vuelta">Solo vuelta</option></select></div>
       </div>
+      <div id="busfromwrap" style="margin-top:18px" hidden><label for="f-busfrom">¿Desde dónde?</label><select id="f-busfrom" name="busfrom"><option>Valencia</option><option>Tavernes de la Valldigna</option></select></div>
       <div style="margin-top:18px"><label for="f-diet">Alergias o dieta especial</label><input id="f-diet" name="diet" placeholder="Vegetariano, celiaquía, ninguna…"></div>
     </div>
     <div><label for="f-msg">Un mensaje para los novios</label><textarea id="f-msg" name="msg"></textarea></div>
@@ -280,10 +281,11 @@ $('amp').addEventListener('click',()=>{
 
 const f=$('rsvp');
 const KEY='boda-ab-rsvp';
-const fields=['name','plus','bus','diet','msg'];
+const fields=['name','plus','bus','busfrom','diet','msg'];
 const save=()=>{try{const d={go:f.go.value};fields.forEach(k=>d[k]=f[k].value);localStorage.setItem(KEY,JSON.stringify(d))}catch(e){}};
 try{const d=JSON.parse(localStorage.getItem(KEY)||'null');if(d){fields.forEach(k=>{if(d[k]!=null)f[k].value=d[k]});if(d.go)f.querySelector(`input[name=go][value=${d.go==='no'?'no':'si'}]`).checked=true}}catch(e){}
-const sync=()=>{$('yes').hidden=f.go.value==='no'};
+const sync=()=>{$('yes').hidden=f.go.value==='no';$('busfromwrap').hidden=f.bus.value==='No lo necesito'};
+const busTxt=()=>f.bus.value==='No lo necesito'?f.bus.value:f.bus.value+' · desde '+f.busfrom.value;
 sync();
 f.addEventListener('change',()=>{sync();save()});
 f.addEventListener('input',save);
@@ -304,7 +306,7 @@ f.addEventListener('submit',async e=>{
   $('err').hidden=!!name;
   if(!name){f.name.focus();return}
   const yes=f.go.value!=='no';
-  const data={nombre:name,asiste:yes?'Sí':'No',acompanantes:yes?f.plus.value:'0',autobus:yes?f.bus.value:'',dieta:yes?f.diet.value.trim():'',cancion:'',mensaje:f.msg.value.trim()};
+  const data={nombre:name,asiste:yes?'Sí':'No',acompanantes:yes?f.plus.value:'0',autobus:yes?busTxt():'',dieta:yes?f.diet.value.trim():'',cancion:'',mensaje:f.msg.value.trim()};
   const L=['Boda Alejandra y Bergen · 12/03/2027','','Nombre: '+name,'Asistencia: '+data.asiste];
   if(yes){L.push('Acompañantes: '+data.acompanantes,'Autobús: '+data.autobus);if(data.dieta)L.push('Alergias/dieta: '+data.dieta);}
   if(data.mensaje)L.push('','Mensaje: '+data.mensaje);
