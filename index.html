@@ -225,7 +225,7 @@ fieldset{border:0;margin:0;padding:0}
 @keyframes pop{from{transform:scale(.85);opacity:0}}
 </style>
 <div class="egg" id="egg" hidden role="dialog" aria-label="Sorpresa"><div>
-  <img src="img/nacho.jpg" alt="Nacho posando con gafas de sol y collares" width="450" height="600">
+  <img id="eggimg" src="img/nacho.jpg" alt="" width="450" height="600">
   <p>¡Mirad quién viene!</p>
   <button class="btn" type="button" id="eggclose">Cerrar</button>
 </div></div>
@@ -291,8 +291,11 @@ f.addEventListener('change',()=>{sync();save()});
 f.addEventListener('input',save);
 const norm=v=>v.normalize('NFD').replace(/[\u0300-\u036f]/g,'').toLowerCase().replace(/\s+/g,' ').trim();
 let eggShown=false;
+const EGGS={'nacho castello garcia':{src:$('eggimg').getAttribute('src'),alt:'Nacho posando con gafas de sol y collares',w:450,h:600},
+  'ataneta':{src:'img/ataneta.jpg',alt:'Ataneta brindando con una lata junto a un lago',w:600,h:482}};
 f.name.addEventListener('input',()=>{
-  if(norm(f.name.value)==='nacho castello garcia'){if(!eggShown){eggShown=true;$('egg').hidden=false;$('eggclose').focus()}}
+  const k=norm(f.name.value),e=EGGS[k];
+  if(e){if(eggShown!==k){eggShown=k;const im=$('eggimg');im.src=e.src;im.alt=e.alt;im.width=e.w;im.height=e.h;$('egg').hidden=false;$('eggclose').focus()}}
   else eggShown=false;
 });
 $('eggclose').addEventListener('click',()=>{$('egg').hidden=true;f.name.focus()});
